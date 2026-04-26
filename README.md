@@ -713,3 +713,4 @@ pytest
 
 - CI workflow: `.github/workflows/ci.yml`
 - Пример systemd unit: `deploy/systemd/lisa_voice.service`
+# LisaVoice
