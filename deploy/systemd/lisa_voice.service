@@ -1,0 +1,14 @@
+[Unit]
+Description=LisaVoice Assistant API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/LisaVoice
+Environment=LISA_ASSISTANT_LANG=ru
+ExecStart=%h/LisaVoice/.venv/bin/python -m lisa_voice --http --http-host 0.0.0.0 --http-port 8765 --profile server --no-voice
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

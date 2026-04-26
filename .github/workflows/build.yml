@@ -1,0 +1,50 @@
+name: Build Artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build EXE
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\scripts\build_windows.ps1 -Python ".venv\Scripts\python.exe"
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: LisaVoice-windows
+          path: |
+            dist/LisaVoice.exe
+            dist/LisaVoiceInstaller.exe
+          if-no-files-found: warn
+
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build APP + DMG
+        run: |
+          python -m venv .venv
+          ./scripts/build_macos.sh
+      - name: Upload APP and DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: LisaVoice-macos
+          path: |
+            dist/LisaVoice.app
+            dist/LisaVoice.dmg
+          if-no-files-found: error
+

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lisa-voice"
+version = "0.1.0"
+description = "Voice assistant for macOS and Windows 11 with wake word support."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "numpy>=2.2.3",
+  "sounddevice>=0.5.1",
+  "vosk>=0.3.44",
+  "ddgs>=9.11.2",
+  "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.5",
+]
+desktop = [
+  "PySide6>=6.8.0",
+  "pynput>=1.7.7",
+]
+wake = [
+  "openwakeword>=0.6.0",
+]
+ai = [
+  "openai>=2.24.0",
+]
+stt_advanced = [
+  "faster-whisper>=1.2.1",
+]
+automation = [
+  "paho-mqtt>=2.1.0",
+]
+browser_automation = [
+  "playwright>=1.54.0",
+]
+security = [
+  "cryptography>=45.0.0",
+]
+ocr = [
+  "pytesseract>=0.3.13",
+  "Pillow>=11.3.0",
+]
+packaging = [
+  "pyinstaller>=6.16.0",
+]
+
+[project.scripts]
+lisa-voice = "lisa_voice.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
